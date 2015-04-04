@@ -37,14 +37,22 @@ If you really do need to modify the behaviour of this object, bearing in mind th
         {
             $token = base64encode($this->pm->passwordHash(microtime(true)));
 
+            // Write token into server side session storage
             $_SESSION['token'] = $token;
-            return $token; // for including in an html form
+
+            // Return $token for adding to an html form
+            return $token; 
         }
 
         public function validateToken($formToken = $_POST['token']) 
         {
+            // Collect a copy of the token value from session storage
             $serverSideToken = $_SESSION['token'];
+ 
+            // Nullify current token in session
+            $_SESSION['token'] = false;
 
+            // Compare the form submitted token value to session value
             return $formToken == $serverSideToken;
         }
     }
