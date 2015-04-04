@@ -25,10 +25,10 @@ The method names available on the PasswordManager instance map directly to the u
 
 | METHOD NAME | CORRESPONDING FUNCTION |
 |------------------|--------------------|
-| passwordHash()   | password_hash()    |
-| passwordVerify() | password_verify()  |
-| passwordNeedsRehash() | password_needs_rehash |
-| passwordGetInfo() | password_get_info |
+| passwordHash()   | [password_hash()](http://php.net/manual/en/function.password-hash.php)    |
+| passwordVerify() | [password_verify()](http://php.net/manual/en/function.password-verify.php)  |
+| passwordNeedsRehash() | [password_needs_rehash()](http://php.net/manual/en/function.password-needs-rehash.php) |
+| passwordGetInfo() | [password_get_info()](http://php.net/manual/en/function.password-get-info.php) |
 
 
 ### To generate a hash
