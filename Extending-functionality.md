@@ -59,3 +59,4 @@ If you really do need to modify the behaviour of this object, bearing in mind th
         }
     }
 
+**Warning:** Please do not use this example as a single use token generator in your own applications. It is *just* an example of decorating the original PasswordManager object. Single use token generators should use a much better source of entropy than ```microtime(true)```, which is about as entropic as a predictable snail. 
