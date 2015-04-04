@@ -1,0 +1,51 @@
+# Adding functionality to this package
+(or: Why have you disabled inheritance for the PasswordManager class?)
+
+The PasswordManager object, which is the only class you need to interact with in this package, is presently feature complete within the scope of its intent. Strictly speaking, this means it's considered unnecessary to derive a child class from it. To do so would open the developer up to either violating its intended mode of operation, through overriding the parent methods, or to muddy its interface by adding unrelated methods to the child class, thereby violating the Single Responsibiliy Principle. 
+
+In this way, inheritance is intentionally restricted through three code constructs
+
+ * The static factory method is marked *final*
+ * The return type of the factory method is marked 'return self()'
+ * The constructor is marked private to encourage use of the factory method. 
+
+If you really do need to modify the behaviour of this object, bearing in mind that it already completely fulfils its role, the recommended approach is to decorate the PasswordManager instance with your own class - thereby favouring composition over inheritance. 
+
+## Example decorator 
+
+    <?php
+    namespace MyVendor\MyApp;
+
+    use Vanqard\PassMan\PasswordManager;
+
+    class SimpleFormToken
+    {
+        private $pm;
+
+        public function __construct()
+        {
+            $this->pm = PasswordManager::factory(); // collect your $pm instance
+        }
+
+        public function __call($method, $args)
+        {
+            // Proxy unimplemented methods to $pm
+            return $this->pm->{$method}($args);
+        }
+
+        public function getFormToken()
+        {
+            $token = base64encode($this->pm->passwordHash(microtime(true)));
+
+            $_SESSION['token'] = $token;
+            return $token; // for including in an html form
+        }
+
+        public function validateToken($formToken = $_POST['token']) 
+        {
+            $serverSideToken = $_SESSION['token'];
+
+            return $formToken == $serverSideToken;
+        }
+    }
+
