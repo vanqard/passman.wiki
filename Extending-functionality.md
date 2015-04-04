@@ -1,5 +1,5 @@
 # Adding functionality to this package
-(or: Why have you disabled inheritance for the PasswordManager class?)
+(or: Why have you "disabled" inheritance for the PasswordManager class?)
 
 The PasswordManager object, which is the only class you need to interact with in this package, is presently feature complete within the scope of its intent. Strictly speaking, this means it's considered unnecessary to derive a child class from it. To do so would open the developer up to either violating its intended mode of operation, through overriding the parent methods, or to muddy its interface by adding unrelated methods to the child class, thereby violating the Single Responsibiliy Principle. 
 
@@ -10,6 +10,8 @@ In this way, inheritance is intentionally restricted through three code construc
  * The constructor is marked private to encourage use of the factory method. 
 
 If you really do need to modify the behaviour of this object, bearing in mind that it already completely fulfils its role, the recommended approach is to decorate the PasswordManager instance with your own class - thereby favouring composition over inheritance. 
+
+The unit test suite in this package also includes a check to ensure that the PasswordManager object can still be mocked in your own applications. 
 
 ## Example decorator 
 
