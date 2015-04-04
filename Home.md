@@ -1,4 +1,4 @@
-# Welcome to the vanqard/passman wiki
+# PassMan wiki pages
 
 This library was created to simplify the process of using a best practice approach to hashing and checking passwords through the use of PHP's password_* functions. It also exists to provide a convenient object oriented wrapper context around those functions.
 
