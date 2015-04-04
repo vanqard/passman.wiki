@@ -62,3 +62,5 @@ The unit test suite in this package also includes a check to ensure that the Pas
     }
 
 **Warning:** Please do not use this example as a single use token generator in your own applications. It is *just* an example of decorating the original PasswordManager object. Single use token generators should use a much better source of entropy than ```microtime(true)```, which is about as entropic as a predictable snail. 
+
+As you might deduce, this decorator doesn't actually do any decorating. The original PasswordManager methods are still available to client code (albeit via the magic __call() method) but this class also presents an expanded interface in terms of the getFormToken() and validateToken() methods. I've taken a rather spurious example to try and make clear how you might expand on the functionality of the consumed PasswordManager object *without* resorting to inheritance.
