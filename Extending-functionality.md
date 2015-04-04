@@ -30,7 +30,7 @@ If you really do need to modify the behaviour of this object, bearing in mind th
         public function __call($method, $args)
         {
             // Proxy unimplemented methods to $pm
-            if (method_exists($method, $this->pm) && is_callable(array($this->pm, $method))) {
+            if (is_callable(array($this->pm, $method))) {
                 return $this->pm->{$method}($args);
             }
         }
