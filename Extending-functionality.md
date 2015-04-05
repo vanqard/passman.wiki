@@ -11,7 +11,7 @@ In this way, inheritance is intentionally restricted through three code construc
 
 If you really do need to modify the behaviour of this object, bearing in mind that it already completely fulfils its role, the recommended approach is to decorate the PasswordManager instance with your own class - thereby favouring composition over inheritance. 
 
-The unit test suite in this package also includes a check to ensure that the PasswordManager object can still be mocked in your own applications. 
+The unit test suite in this package also includes a check to ensure that the PasswordManager object can still be mocked in your own application's unit tests. 
 
 ## Example decorator 
 
